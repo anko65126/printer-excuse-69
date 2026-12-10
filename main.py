@@ -1,16 +1,22 @@
-"""Entry: one excuse line for the moment the printer dies."""
+"""Produce the single-line excuse for a deadline-day printer failure."""
 
-EXCUSE = (
-    "The printer printed 214 pages perfectly this morning, so naturally "
-    "it chose the one page with the deadline on it to jam, blink amber "
-    "twice, and retire."
-)
+from pathlib import Path
+
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main() -> None:
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(EXCUSE)
+def compose_sentence() -> str:
+    opening = "It printed 214 pages this morning without one complaint"
+    turning_point = "then picked the single page carrying today's deadline"
+    closing = "to jam, flash amber twice, and quietly retire"
+    return f"{opening}, {turning_point} {closing}."
+
+
+def emit_entry() -> None:
+    sentence = compose_sentence()
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(sentence, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit_entry()
